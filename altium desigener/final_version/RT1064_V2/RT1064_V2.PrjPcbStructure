@@ -1,0 +1,4 @@
+Record=TopLevelDocument|FileName=CoreBoard.SchDoc|SheetNumber= 
+Record=NoMainPathDocument|SourceDocument=CoreBoard.SchDoc|FileName=Device.SchDoc|SheetNumber= 
+Record=NoMainPathDocument|SourceDocument=CoreBoard.SchDoc|FileName=Interaction.SchDoc|SheetNumber= 
+Record=NoMainPathDocument|SourceDocument=CoreBoard.SchDoc|FileName=Power.SchDoc|SheetNumber= 

@@ -1,0 +1,15 @@
+Removed Member From Class: ClassName=Interaction Member=P21
+Removed Member From Class: ClassName=Interaction Member=P22
+Added Component: Designator=J9(Pin HDR1X5/2mm-W)
+Added Pin To Net: NetName=VCCBAT Pin=J9-4
+Added Pin To Net: NetName=GND Pin=J9-5
+Added Pin To Net: NetName=NetJ9_1 Pin=J9-1
+Added Pin To Net: NetName=NetJ9_1 Pin=R48-2
+Added Net: Name=NetJ9_1
+Added Pin To Net: NetName=NetJ9_2 Pin=J9-2
+Added Pin To Net: NetName=NetJ9_2 Pin=R49-2
+Added Net: Name=NetJ9_2
+Added Pin To Net: NetName=NetJ9_3 Pin=J9-3
+Added Pin To Net: NetName=NetJ9_3 Pin=R50-2
+Added Net: Name=NetJ9_3
+Added Member To Class: ClassName=Interaction Member=Component J9 Pin HDR1X5

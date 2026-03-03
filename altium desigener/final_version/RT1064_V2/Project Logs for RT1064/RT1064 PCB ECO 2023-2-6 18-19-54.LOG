@@ -1,0 +1,31 @@
+Removed Pin From Net: NetName=B16 Pin=P8-1
+Removed Pin From Net: NetName=GND Pin=P8-2
+Removed Pin From Net: NetName=B17 Pin=P8-3
+Removed Pin From Net: NetName=3V3 Pin=P8-4
+Removed Pin From Net: NetName=B18 Pin=P8-5
+Removed Pin From Net: NetName=B0 Pin=P8-6
+Removed Pin From Net: NetName=B19 Pin=P8-7
+Removed Pin From Net: NetName=B1 Pin=P8-8
+Removed Pin From Net: NetName=D12 Pin=P8-9
+Removed Pin From Net: NetName=B2 Pin=P8-10
+Removed Pin From Net: NetName=D13 Pin=P8-11
+Removed Pin From Net: NetName=C19 Pin=P8-12
+Removed Pin From Net: NetName=D14 Pin=P8-13
+Removed Pin From Net: NetName=B3 Pin=P8-14
+Removed Pin From Net: NetName=D15 Pin=P8-15
+Removed Pin From Net: NetName=C18 Pin=P8-16
+Removed Member From Class: ClassName=Device Member=P8
+Added Component: Designator=P?(HDR1X8)
+Add component (AddParameter): Name = "LatestRevisionDate"; Value = "17-Jul-2002"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "LatestRevisionNote"; Value = "Re-released for DXP Platform."; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Price(RMB)"; Value = "0.00"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Publisher"; Value = "Altium Limited"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=GND Pin=P?-1
+Added Pin To Net: NetName=3V3 Pin=P?-2
+Added Pin To Net: NetName=B0 Pin=P?-3
+Added Pin To Net: NetName=B1 Pin=P?-4
+Added Pin To Net: NetName=B2 Pin=P?-5
+Added Pin To Net: NetName=C19 Pin=P?-6
+Added Pin To Net: NetName=B3 Pin=P?-7
+Added Pin To Net: NetName=C18 Pin=P?-8
+Added Member To Class: ClassName=Device Member=Component P? Header 8

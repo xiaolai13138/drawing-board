@@ -1,0 +1,8 @@
+Removed Pin From Net: NetName=GND Pin=C1-1
+Removed Pin From Net: NetName=CR Pin=C1-2
+Removed Pin From Net: NetName=CR Pin=R1-2
+Removed Pin From Net: NetName=CR Pin=R2-2
+Removed Member From Class: ClassName=CoreBoard Member=C1
+Removed Member From Class: ClassName=CoreBoard Member=R1
+Removed Member From Class: ClassName=CoreBoard Member=R2
+Added Pin To Net: NetName=CR Pin=U1-9

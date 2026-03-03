@@ -1,0 +1,44 @@
+Added Component: Designator=P21(HDR1X3)
+Add component (AddParameter): Name = "LatestRevisionDate"; Value = "17-Jul-2002"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "LatestRevisionNote"; Value = "Re-released for DXP Platform."; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Price(RMB)"; Value = "0.00"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Publisher"; Value = "Altium Limited"; VariantName = "[No Variations]"
+Added Component: Designator=P22(XT30-M)
+Added Component: Designator=R48(RESC1608[0603]S-L)
+Add component (AddParameter): Name = "Published"; Value = "8-Jun-2000"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Revision"; Value = "July-2002: Re-released for DXP Platform."; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Tolerance"; Value = "¡À1%"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "100R"; VariantName = "[No Variations]"
+Added Component: Designator=R49(RESC1608[0603]S-L)
+Add component (AddParameter): Name = "Published"; Value = "8-Jun-2000"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Revision"; Value = "July-2002: Re-released for DXP Platform."; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Tolerance"; Value = "¡À1%"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "100R"; VariantName = "[No Variations]"
+Added Component: Designator=R50(RESC1608[0603]S-L)
+Add component (AddParameter): Name = "Published"; Value = "8-Jun-2000"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Revision"; Value = "July-2002: Re-released for DXP Platform."; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Tolerance"; Value = "¡À1%"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "100R"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=B14 Pin=R48-1
+Added Pin To Net: NetName=B14 Pin=U1-30
+Added Net: Name=B14
+Added Pin To Net: NetName=B16 Pin=R49-1
+Added Pin To Net: NetName=B16 Pin=U1-32
+Added Net: Name=B16
+Added Pin To Net: NetName=B17 Pin=R50-1
+Added Pin To Net: NetName=B17 Pin=U1-31
+Added Net: Name=B17
+Added Pin To Net: NetName=NetP21_1 Pin=P21-1
+Added Pin To Net: NetName=NetP21_1 Pin=R48-2
+Added Net: Name=NetP21_1
+Added Pin To Net: NetName=NetP21_2 Pin=P21-2
+Added Pin To Net: NetName=NetP21_2 Pin=R49-2
+Added Net: Name=NetP21_2
+Added Pin To Net: NetName=NetP21_3 Pin=P21-3
+Added Pin To Net: NetName=NetP21_3 Pin=R50-2
+Added Net: Name=NetP21_3
+Added Member To Class: ClassName=Interaction Member=Component P21 Header 3
+Added Member To Class: ClassName=Interaction Member=Component P22 KF/WJ/DG 30x connecter
+Added Member To Class: ClassName=Interaction Member=Component R48 100R ¡À1%
+Added Member To Class: ClassName=Interaction Member=Component R49 100R ¡À1%
+Added Member To Class: ClassName=Interaction Member=Component R50 100R ¡À1%

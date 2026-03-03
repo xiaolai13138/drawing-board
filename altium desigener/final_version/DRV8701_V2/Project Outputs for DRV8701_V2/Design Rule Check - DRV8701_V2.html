@@ -1,0 +1,720 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 8em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD20\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">2023/4/16</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">23:58:56</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:02</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc" class="file"><acronym title="E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc">E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">128</td></tr>
+</table>
+</td>
+</table><a name="IDK5P1RA4EKGQRJSRBUTAFOVRMCKGUCEJKOYKEIDJXFTFHRHDG3B5B"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAVQMCBHRHOVEK2RW5BTCUIFGJNLCRDMYKX3K3HKHP2LIM0KIAZF">Clearance Constraint (Gap=5mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDL20PWT0MYEXPH2PMXKSICZVU1LHHOIJGH2DARYJ5PLQHLSLRNCBH">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDY1QML1PUVPN0BSPUNFFSX03CKB41WO3K4EBA4GKWPPYOS11AWNOD">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDCQA0CIE3XRJ4MAHYACJXEYDA3J32R5NOBFXCJGIX4VIW3TQOHKON">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDABCNVKACDB1SD4N1VCYTRWZDJOGF2SZTSJ4MGRMKHNMLB3QPSPZP">Width Constraint (Min=6mil) (Max=30mil) (Preferred=10mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID0BUGI4J23CE5D50D0ZCSYH3VZPSJX2HEXZJJ1YKFWGBDA00EJC3M">Width Constraint (Min=10mil) (Max=60mil) (Preferred=15mil) (InNetClass('PWR'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDO5ZIYDGUXNX4O50IZTRPELY2YJK3PWS00DLYH3C2QKIXG5WXDGYD">Power Plane Connect Rule(Direct Connect )(Expansion=20mil) (Conductor Width=20mil) (Air Gap=10mil) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDQ4UKW5XCC35LISHFOLBRRSTANOWVRPKQSAOHP5PUA0CHTGJML2O">Hole Size Constraint (Min=1mil) (Max=100mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDWEAWBTRY5DWBIFDDEMXEU5CKSETEX3OOWOMFFAEKQQCQSDE5GNED">Hole To Hole Clearance (Gap=10mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAKYM3YLA42PLG5H2WQ4IG5UHHD2MN5PLLSP1TYP1GZC2ULOCDFJI">Minimum Solder Mask Sliver (Gap=4mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDTUOXWDAEYZADF3S5OI1DQQ2NSNGVON5BWZS0LQC5FWWAC01EPZTD">Silk To Solder Mask (Clearance=6mil) (IsPad),(All)</a></td>
+<td class="column2">100</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDPDBNVKGRMXOPONBZ1ENGU3HDHEKTPTYUDUEGTYEXSB45KTKQYC1F">Silk to Silk (Clearance=10mil) (All),(All)</a></td>
+<td class="column2">28</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDZNW2CDAQEOVAKTUZXR0FHT4ZVGMMUMCGBWDIQYA0QRE5EWCKLNP">Net Antennae (Tolerance=0mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDOEAC0MONPDS2E3PTISE3YOTGFJA5RFGB1PBABNMIKUUBA0XSA2GN">Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">128</td>
+</tr>
+</table><br><a name="IDTUOXWDAEYZADF3S5OI1DQQ2NSNGVON5BWZS0LQC5FWWAC01EPZTD"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk To Solder Mask (Clearance=6mil) (IsPad),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3542.674mil|Location2.X=3549.924mil|Location1.Y=2924.418mil|Location2.Y=2931.668mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3542.674mil|Location2.X=3549.924mil|Location1.Y=2924.418mil|Location2.Y=2931.668mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.937mil &lt; 6mil) Between Area Fill (270.63mil,724.342mil) (293.267mil,739.106mil) on Top Overlay And Pad D1-K(310mil,753.898mil) on Top Layer [Top Overlay] to [Top Solder] clearance [3.937mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3542.675mil|Location2.X=3550.628mil|Location1.Y=2814.839mil|Location2.Y=2822.95mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3542.675mil|Location2.X=3550.628mil|Location1.Y=2814.839mil|Location2.Y=2822.95mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.904mil &lt; 6mil) Between Area Fill (279.49mil,623.019mil) (284.411mil,637.783mil) on Top Overlay And Pad D1-A(310mil,616.103mil) on Top Layer [Top Overlay] to [Top Solder] clearance [4.904mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3578.107mil|Location2.X=3585.357mil|Location1.Y=2913.807mil|Location2.Y=2921.057mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3578.107mil|Location2.X=3585.357mil|Location1.Y=2913.807mil|Location2.Y=2921.057mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.561mil &lt; 6mil) Between Area Fill (298.027mil,687.156mil) (322.027mil,750.148mil) on Top Overlay And Pad D1-K(310mil,753.898mil) on Top Layer [Top Overlay] to [Top Solder] clearance [3.561mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3597.163mil|Location2.X=3604.413mil|Location1.Y=2389.091mil|Location2.Y=2396.341mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3597.163mil|Location2.X=3604.413mil|Location1.Y=2389.091mil|Location2.Y=2396.341mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.937mil &lt; 6mil) Between Area Fill (310.355mil,186.076mil) (369.41mil,193.95mil) on Top Overlay And Pad R2-2(363.504mil,190mil) on Top Layer [Top Overlay] to [Top Solder] clearance [3.937mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3580.076mil|Location2.X=3587.326mil|Location1.Y=2915.588mil|Location2.Y=2922.838mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3580.076mil|Location2.X=3587.326mil|Location1.Y=2915.588mil|Location2.Y=2922.838mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.937mil &lt; 6mil) Between Area Fill (326.24mil,722.893mil) (349.862mil,737.657mil) on Top Overlay And Pad D1-K(310mil,753.898mil) on Top Layer [Top Overlay] to [Top Solder] clearance [3.937mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3580.075mil|Location2.X=3587.325mil|Location1.Y=2814.237mil|Location2.Y=2821.487mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3580.075mil|Location2.X=3587.325mil|Location1.Y=2814.237mil|Location2.Y=2821.487mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.936mil &lt; 6mil) Between Area Fill (335.589mil,623.019mil) (340.511mil,637.783mil) on Top Overlay And Pad D1-A(310mil,616.103mil) on Top Layer [Top Overlay] to [Top Solder] clearance [3.936mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3662.123mil|Location2.X=3669.373mil|Location1.Y=2391.065mil|Location2.Y=2398.315mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3662.123mil|Location2.X=3669.373mil|Location1.Y=2391.065mil|Location2.Y=2398.315mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.947mil &lt; 6mil) Between Area Fill (335.945mil,211.663mil) (454.056mil,219.537mil) on Top Overlay And Pad R2-1(426.496mil,190mil) on Top Layer [Top Overlay] to [Top Solder] clearance [3.947mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3599.131mil|Location2.X=3606.381mil|Location1.Y=2391.065mil|Location2.Y=2398.315mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3599.131mil|Location2.X=3606.381mil|Location1.Y=2391.065mil|Location2.Y=2398.315mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.947mil &lt; 6mil) Between Area Fill (335.945mil,211.663mil) (454.056mil,219.537mil) on Top Overlay And Pad R2-2(363.504mil,190mil) on Top Layer [Top Overlay] to [Top Solder] clearance [3.947mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3693.619mil|Location2.X=3700.869mil|Location1.Y=2351.69mil|Location2.Y=2358.94mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3693.619mil|Location2.X=3700.869mil|Location1.Y=2351.69mil|Location2.Y=2358.94mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.938mil &lt; 6mil) Between Area Fill (335.955mil,160.472mil) (454.065mil,168.346mil) on Top Overlay And Pad R2-1(426.496mil,190mil) on Top Layer [Top Overlay] to [Top Solder] clearance [3.938mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3630.627mil|Location2.X=3637.877mil|Location1.Y=2351.69mil|Location2.Y=2358.94mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3630.627mil|Location2.X=3637.877mil|Location1.Y=2351.69mil|Location2.Y=2358.94mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.938mil &lt; 6mil) Between Area Fill (335.955mil,160.472mil) (454.065mil,168.346mil) on Top Overlay And Pad R2-2(363.504mil,190mil) on Top Layer [Top Overlay] to [Top Solder] clearance [3.938mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3695.588mil|Location2.X=3702.838mil|Location1.Y=2353.659mil|Location2.Y=2360.909mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3695.588mil|Location2.X=3702.838mil|Location1.Y=2353.659mil|Location2.Y=2360.909mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.937mil &lt; 6mil) Between Area Fill (420.59mil,186.05mil) (479.646mil,193.924mil) on Top Overlay And Pad R2-1(426.496mil,190mil) on Top Layer [Top Overlay] to [Top Solder] clearance [3.937mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3956.021mil|Location2.X=3963.271mil|Location1.Y=2980.993mil|Location2.Y=2988.243mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3956.021mil|Location2.X=3963.271mil|Location1.Y=2980.993mil|Location2.Y=2988.243mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.362mil &lt; 6mil) Between Pad C1-1(686.929mil,820mil) on Top Layer And Track (677.087mil,794mil)(712.465mil,794mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.362mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3956.021mil|Location2.X=3963.271mil|Location1.Y=3021.757mil|Location2.Y=3029.007mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3956.021mil|Location2.X=3963.271mil|Location1.Y=3021.757mil|Location2.Y=3029.007mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.362mil &lt; 6mil) Between Pad C1-1(686.929mil,820mil) on Top Layer And Track (677.087mil,846mil)(712.465mil,846mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.362mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3957.961mil|Location2.X=3965.211mil|Location1.Y=2982.674mil|Location2.Y=2989.924mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3957.961mil|Location2.X=3965.211mil|Location1.Y=2982.674mil|Location2.Y=2989.924mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.882mil &lt; 6mil) Between Pad C1-1(686.929mil,820mil) on Top Layer And Track (712.465mil,794mil)(712.465mil,846mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.882mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3851.718mil|Location2.X=3858.968mil|Location1.Y=3020.076mil|Location2.Y=3027.326mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3851.718mil|Location2.X=3858.968mil|Location1.Y=3020.076mil|Location2.Y=3027.326mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.882mil &lt; 6mil) Between Pad C1-2(620mil,820mil) on Top Layer And Track (594.465mil,794mil)(594.465mil,846mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.882mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3853.659mil|Location2.X=3860.909mil|Location1.Y=2980.993mil|Location2.Y=2988.243mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3853.659mil|Location2.X=3860.909mil|Location1.Y=2980.993mil|Location2.Y=2988.243mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.362mil &lt; 6mil) Between Pad C1-2(620mil,820mil) on Top Layer And Track (594.465mil,794mil)(629.842mil,794mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.362mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3853.659mil|Location2.X=3860.909mil|Location1.Y=3021.757mil|Location2.Y=3029.007mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3853.659mil|Location2.X=3860.909mil|Location1.Y=3021.757mil|Location2.Y=3029.007mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.362mil &lt; 6mil) Between Pad C1-2(620mil,820mil) on Top Layer And Track (594.465mil,846mil)(629.842mil,846mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.362mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3822.556mil|Location2.X=3829.806mil|Location1.Y=2980.993mil|Location2.Y=2988.243mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3822.556mil|Location2.X=3829.806mil|Location1.Y=2980.993mil|Location2.Y=2988.243mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.362mil &lt; 6mil) Between Pad C2-1(553.465mil,820mil) on Top Layer And Track (543.622mil,794mil)(579mil,794mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.362mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3822.556mil|Location2.X=3829.806mil|Location1.Y=3021.757mil|Location2.Y=3029.007mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3822.556mil|Location2.X=3829.806mil|Location1.Y=3021.757mil|Location2.Y=3029.007mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.362mil &lt; 6mil) Between Pad C2-1(553.465mil,820mil) on Top Layer And Track (543.622mil,846mil)(579mil,846mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.362mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3824.497mil|Location2.X=3831.747mil|Location1.Y=2982.674mil|Location2.Y=2989.924mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3824.497mil|Location2.X=3831.747mil|Location1.Y=2982.674mil|Location2.Y=2989.924mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.882mil &lt; 6mil) Between Pad C2-1(553.465mil,820mil) on Top Layer And Track (579mil,794mil)(579mil,846mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.882mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3718.253mil|Location2.X=3725.503mil|Location1.Y=3020.076mil|Location2.Y=3027.326mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3718.253mil|Location2.X=3725.503mil|Location1.Y=3020.076mil|Location2.Y=3027.326mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.882mil &lt; 6mil) Between Pad C2-2(486.536mil,820mil) on Top Layer And Track (461mil,794mil)(461mil,846mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.882mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3720.194mil|Location2.X=3727.444mil|Location1.Y=2980.993mil|Location2.Y=2988.243mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3720.194mil|Location2.X=3727.444mil|Location1.Y=2980.993mil|Location2.Y=2988.243mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.362mil &lt; 6mil) Between Pad C2-2(486.536mil,820mil) on Top Layer And Track (461mil,794mil)(496.378mil,794mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.362mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3720.194mil|Location2.X=3727.444mil|Location1.Y=3021.757mil|Location2.Y=3029.007mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3720.194mil|Location2.X=3727.444mil|Location1.Y=3021.757mil|Location2.Y=3029.007mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.362mil &lt; 6mil) Between Pad C2-2(486.536mil,820mil) on Top Layer And Track (461mil,846mil)(496.378mil,846mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.362mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3621.847mil|Location2.X=3629.097mil|Location1.Y=2958.462mil|Location2.Y=2965.712mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3621.847mil|Location2.X=3629.097mil|Location1.Y=2958.462mil|Location2.Y=2965.712mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.937mil &lt; 6mil) Between Pad C3-1(400mil,753.465mil) on Top Layer And Track (364.567mil,743.622mil)(364.567mil,784.961mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.937mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3623.816mil|Location2.X=3631.066mil|Location1.Y=2960.43mil|Location2.Y=2967.68mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3623.816mil|Location2.X=3631.066mil|Location1.Y=2960.43mil|Location2.Y=2967.68mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.937mil &lt; 6mil) Between Pad C3-1(400mil,753.465mil) on Top Layer And Track (364.567mil,784.961mil)(435.433mil,784.961mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.937mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3680.903mil|Location2.X=3688.153mil|Location1.Y=2924.997mil|Location2.Y=2932.247mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3680.903mil|Location2.X=3688.153mil|Location1.Y=2924.997mil|Location2.Y=2932.247mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.937mil &lt; 6mil) Between Pad C3-1(400mil,753.465mil) on Top Layer And Track (435.433mil,743.622mil)(435.433mil,784.961mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.937mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3621.847mil|Location2.X=3629.097mil|Location1.Y=2844.289mil|Location2.Y=2851.539mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3621.847mil|Location2.X=3629.097mil|Location1.Y=2844.289mil|Location2.Y=2851.539mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.937mil &lt; 6mil) Between Pad C3-2(400mil,686.535mil) on Top Layer And Track (364.567mil,655.039mil)(364.567mil,696.378mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.937mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3678.934mil|Location2.X=3686.184mil|Location1.Y=2842.32mil|Location2.Y=2849.57mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3678.934mil|Location2.X=3686.184mil|Location1.Y=2842.32mil|Location2.Y=2849.57mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.937mil &lt; 6mil) Between Pad C3-2(400mil,686.535mil) on Top Layer And Track (364.567mil,655.039mil)(435.433mil,655.039mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.937mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3680.903mil|Location2.X=3688.153mil|Location1.Y=2844.289mil|Location2.Y=2851.539mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3680.903mil|Location2.X=3688.153mil|Location1.Y=2844.289mil|Location2.Y=2851.539mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.937mil &lt; 6mil) Between Pad C3-2(400mil,686.535mil) on Top Layer And Track (435.433mil,655.039mil)(435.433mil,696.378mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.937mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3718.253mil|Location2.X=3725.503mil|Location1.Y=2955.076mil|Location2.Y=2962.326mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3718.253mil|Location2.X=3725.503mil|Location1.Y=2955.076mil|Location2.Y=2962.326mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.882mil &lt; 6mil) Between Pad C4-1(486.535mil,755mil) on Top Layer And Track (461mil,729mil)(461mil,781mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.882mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3720.194mil|Location2.X=3727.444mil|Location1.Y=2915.993mil|Location2.Y=2923.243mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3720.194mil|Location2.X=3727.444mil|Location1.Y=2915.993mil|Location2.Y=2923.243mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.362mil &lt; 6mil) Between Pad C4-1(486.535mil,755mil) on Top Layer And Track (461mil,729mil)(496.378mil,729mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.362mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3720.194mil|Location2.X=3727.444mil|Location1.Y=2956.757mil|Location2.Y=2964.007mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3720.194mil|Location2.X=3727.444mil|Location1.Y=2956.757mil|Location2.Y=2964.007mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.362mil &lt; 6mil) Between Pad C4-1(486.535mil,755mil) on Top Layer And Track (461mil,781mil)(496.378mil,781mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.362mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3822.556mil|Location2.X=3829.806mil|Location1.Y=2915.993mil|Location2.Y=2923.243mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3822.556mil|Location2.X=3829.806mil|Location1.Y=2915.993mil|Location2.Y=2923.243mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.362mil &lt; 6mil) Between Pad C4-2(553.465mil,755mil) on Top Layer And Track (543.622mil,729mil)(579mil,729mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.362mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3822.556mil|Location2.X=3829.806mil|Location1.Y=2956.757mil|Location2.Y=2964.007mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3822.556mil|Location2.X=3829.806mil|Location1.Y=2956.757mil|Location2.Y=2964.007mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.362mil &lt; 6mil) Between Pad C4-2(553.465mil,755mil) on Top Layer And Track (543.622mil,781mil)(579mil,781mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.362mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3824.497mil|Location2.X=3831.747mil|Location1.Y=2917.674mil|Location2.Y=2924.924mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3824.497mil|Location2.X=3831.747mil|Location1.Y=2917.674mil|Location2.Y=2924.924mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.882mil &lt; 6mil) Between Pad C4-2(553.465mil,755mil) on Top Layer And Track (579mil,729mil)(579mil,781mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.882mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4000.993mil|Location2.X=4008.243mil|Location1.Y=3247.556mil|Location2.Y=3254.806mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4000.993mil|Location2.X=4008.243mil|Location1.Y=3247.556mil|Location2.Y=3254.806mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.362mil &lt; 6mil) Between Pad C5-1(770mil,1048.465mil) on Top Layer And Track (744mil,1038.622mil)(744mil,1074mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.362mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4002.674mil|Location2.X=4009.924mil|Location1.Y=3249.497mil|Location2.Y=3256.747mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4002.674mil|Location2.X=4009.924mil|Location1.Y=3249.497mil|Location2.Y=3256.747mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.882mil &lt; 6mil) Between Pad C5-1(770mil,1048.465mil) on Top Layer And Track (744mil,1074mil)(796mil,1074mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.882mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4041.757mil|Location2.X=4049.007mil|Location1.Y=3219.997mil|Location2.Y=3227.247mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4041.757mil|Location2.X=4049.007mil|Location1.Y=3219.997mil|Location2.Y=3227.247mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.362mil &lt; 6mil) Between Pad C5-1(770mil,1048.465mil) on Top Layer And Track (796mil,1038.622mil)(796mil,1074mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.362mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4000.993mil|Location2.X=4008.243mil|Location1.Y=3145.194mil|Location2.Y=3152.444mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4000.993mil|Location2.X=4008.243mil|Location1.Y=3145.194mil|Location2.Y=3152.444mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.362mil &lt; 6mil) Between Pad C5-2(770mil,981.535mil) on Top Layer And Track (744mil,956mil)(744mil,991.378mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.362mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4040.076mil|Location2.X=4047.326mil|Location1.Y=3143.253mil|Location2.Y=3150.503mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4040.076mil|Location2.X=4047.326mil|Location1.Y=3143.253mil|Location2.Y=3150.503mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.882mil &lt; 6mil) Between Pad C5-2(770mil,981.535mil) on Top Layer And Track (744mil,956mil)(796mil,956mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.882mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4041.757mil|Location2.X=4049.007mil|Location1.Y=3145.194mil|Location2.Y=3152.444mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4041.757mil|Location2.X=4049.007mil|Location1.Y=3145.194mil|Location2.Y=3152.444mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.362mil &lt; 6mil) Between Pad C5-2(770mil,981.535mil) on Top Layer And Track (796mil,956mil)(796mil,991.378mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.362mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4000.993mil|Location2.X=4008.243mil|Location1.Y=3011.729mil|Location2.Y=3018.979mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4000.993mil|Location2.X=4008.243mil|Location1.Y=3011.729mil|Location2.Y=3018.979mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.362mil &lt; 6mil) Between Pad C6-1(770mil,848.071mil) on Top Layer And Track (744mil,822.535mil)(744mil,857.913mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.362mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4040.076mil|Location2.X=4047.326mil|Location1.Y=3009.788mil|Location2.Y=3017.038mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4040.076mil|Location2.X=4047.326mil|Location1.Y=3009.788mil|Location2.Y=3017.038mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.882mil &lt; 6mil) Between Pad C6-1(770mil,848.071mil) on Top Layer And Track (744mil,822.535mil)(796mil,822.535mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.882mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4041.757mil|Location2.X=4049.007mil|Location1.Y=3011.729mil|Location2.Y=3018.979mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4041.757mil|Location2.X=4049.007mil|Location1.Y=3011.729mil|Location2.Y=3018.979mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.362mil &lt; 6mil) Between Pad C6-1(770mil,848.071mil) on Top Layer And Track (796mil,822.535mil)(796mil,857.913mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.362mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4000.993mil|Location2.X=4008.243mil|Location1.Y=3114.091mil|Location2.Y=3121.341mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4000.993mil|Location2.X=4008.243mil|Location1.Y=3114.091mil|Location2.Y=3121.341mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.362mil &lt; 6mil) Between Pad C6-2(770mil,915mil) on Top Layer And Track (744mil,905.158mil)(744mil,940.535mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.362mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4002.674mil|Location2.X=4009.924mil|Location1.Y=3116.032mil|Location2.Y=3123.282mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4002.674mil|Location2.X=4009.924mil|Location1.Y=3116.032mil|Location2.Y=3123.282mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.882mil &lt; 6mil) Between Pad C6-2(770mil,915mil) on Top Layer And Track (744mil,940.535mil)(796mil,940.535mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.882mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4041.757mil|Location2.X=4049.007mil|Location1.Y=3086.532mil|Location2.Y=3093.782mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4041.757mil|Location2.X=4049.007mil|Location1.Y=3086.532mil|Location2.Y=3093.782mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.362mil &lt; 6mil) Between Pad C6-2(770mil,915mil) on Top Layer And Track (796mil,905.158mil)(796mil,940.535mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.362mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3509.595mil|Location2.X=3514.595mil|Location1.Y=2506.74mil|Location2.Y=2511.74mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3509.595mil|Location2.X=3514.595mil|Location1.Y=2506.74mil|Location2.Y=2511.74mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 6mil) Between Pad C7-2(285mil,346.102mil) on Multi-Layer And Region (0 hole(s)) Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3857.554mil|Location2.X=3862.554mil|Location1.Y=2444.075mil|Location2.Y=2449.075mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3857.554mil|Location2.X=3862.554mil|Location1.Y=2444.075mil|Location2.Y=2449.075mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 6mil) Between Pad Q1-1(599.685mil,360mil) on Top Layer And Track (501.26mil,261.575mil)(698.11mil,261.575mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3846.816mil|Location2.X=3851.816mil|Location1.Y=2640.925mil|Location2.Y=2645.925mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3846.816mil|Location2.X=3851.816mil|Location1.Y=2640.925mil|Location2.Y=2645.925mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 6mil) Between Pad Q1-1(599.685mil,360mil) on Top Layer And Track (501.26mil,458.425mil)(698.11mil,458.425mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3857.869mil|Location2.X=3862.869mil|Location1.Y=2674.075mil|Location2.Y=2679.075mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3857.869mil|Location2.X=3862.869mil|Location1.Y=2674.075mil|Location2.Y=2679.075mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 6mil) Between Pad Q2-1(600mil,590mil) on Top Layer And Track (501.575mil,491.575mil)(698.425mil,491.575mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3847.131mil|Location2.X=3852.131mil|Location1.Y=2870.925mil|Location2.Y=2875.925mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3847.131mil|Location2.X=3852.131mil|Location1.Y=2870.925mil|Location2.Y=2875.925mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 6mil) Between Pad Q2-1(600mil,590mil) on Top Layer And Track (501.575mil,688.425mil)(698.425mil,688.425mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4014.075mil|Location2.X=4019.075mil|Location1.Y=2817.554mil|Location2.Y=2822.554mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4014.075mil|Location2.X=4019.075mil|Location1.Y=2817.554mil|Location2.Y=2822.554mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 6mil) Between Pad Q3-1(860mil,629.685mil) on Top Layer And Track (761.575mil,531.26mil)(761.575mil,728.11mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4210.925mil|Location2.X=4215.925mil|Location1.Y=2806.816mil|Location2.Y=2811.816mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4210.925mil|Location2.X=4215.925mil|Location1.Y=2806.816mil|Location2.Y=2811.816mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 6mil) Between Pad Q3-1(860mil,629.685mil) on Top Layer And Track (958.425mil,531.26mil)(958.425mil,728.11mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4014.075mil|Location2.X=4019.075mil|Location1.Y=2508.538mil|Location2.Y=2513.538mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4014.075mil|Location2.X=4019.075mil|Location1.Y=2508.538mil|Location2.Y=2513.538mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 6mil) Between Pad Q4-1(860mil,320.669mil) on Top Layer And Track (761.575mil,222.244mil)(761.575mil,419.094mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4210.925mil|Location2.X=4215.925mil|Location1.Y=2497.801mil|Location2.Y=2502.801mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4210.925mil|Location2.X=4215.925mil|Location1.Y=2497.801mil|Location2.Y=2502.801mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 6mil) Between Pad Q4-1(860mil,320.669mil) on Top Layer And Track (958.425mil,222.244mil)(958.425mil,419.094mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4070.194mil|Location2.X=4077.444mil|Location1.Y=3212.044mil|Location2.Y=3219.294mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4070.194mil|Location2.X=4077.444mil|Location1.Y=3212.044mil|Location2.Y=3219.294mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.937mil &lt; 6mil) Between Pad R3-1(836.535mil,1010mil) on Top Layer And Track (810.945mil,1036.575mil)(929mil,1036.575mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.937mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4068.225mil|Location2.X=4075.475mil|Location1.Y=3210.076mil|Location2.Y=3217.326mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4068.225mil|Location2.X=4075.475mil|Location1.Y=3210.076mil|Location2.Y=3217.326mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.937mil &lt; 6mil) Between Pad R3-1(836.535mil,1010mil) on Top Layer And Track (810.945mil,983.425mil)(810.945mil,1036.575mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.937mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4105.627mil|Location2.X=4112.877mil|Location1.Y=3170.706mil|Location2.Y=3177.956mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4105.627mil|Location2.X=4112.877mil|Location1.Y=3170.706mil|Location2.Y=3177.956mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.937mil &lt; 6mil) Between Pad R3-1(836.535mil,1010mil) on Top Layer And Track (810.945mil,983.425mil)(929mil,983.425mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.937mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4137.123mil|Location2.X=4144.373mil|Location1.Y=3212.044mil|Location2.Y=3219.294mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4137.123mil|Location2.X=4144.373mil|Location1.Y=3212.044mil|Location2.Y=3219.294mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.937mil &lt; 6mil) Between Pad R3-2(903.465mil,1010mil) on Top Layer And Track (810.945mil,1036.575mil)(929mil,1036.575mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.937mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4172.556mil|Location2.X=4179.806mil|Location1.Y=3170.706mil|Location2.Y=3177.956mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4172.556mil|Location2.X=4179.806mil|Location1.Y=3170.706mil|Location2.Y=3177.956mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.937mil &lt; 6mil) Between Pad R3-2(903.465mil,1010mil) on Top Layer And Track (810.945mil,983.425mil)(929mil,983.425mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.937mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4174.497mil|Location2.X=4181.747mil|Location1.Y=3172.674mil|Location2.Y=3179.924mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4174.497mil|Location2.X=4181.747mil|Location1.Y=3172.674mil|Location2.Y=3179.924mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.882mil &lt; 6mil) Between Pad R3-2(903.465mil,1010mil) on Top Layer And Track (929mil,983.425mil)(929mil,1036.575mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.882mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3415.706mil|Location2.X=3422.956mil|Location1.Y=3122.556mil|Location2.Y=3129.806mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3415.706mil|Location2.X=3422.956mil|Location1.Y=3122.556mil|Location2.Y=3129.806mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.937mil &lt; 6mil) Between Pad R4-1(185mil,923.465mil) on Top Layer And Track (158.425mil,831mil)(158.425mil,949.055mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.937mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3417.674mil|Location2.X=3424.924mil|Location1.Y=3124.525mil|Location2.Y=3131.775mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3417.674mil|Location2.X=3424.924mil|Location1.Y=3124.525mil|Location2.Y=3131.775mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.937mil &lt; 6mil) Between Pad R4-1(185mil,923.465mil) on Top Layer And Track (158.425mil,949.055mil)(211.575mil,949.055mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.937mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3457.044mil|Location2.X=3464.294mil|Location1.Y=3087.123mil|Location2.Y=3094.373mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3457.044mil|Location2.X=3464.294mil|Location1.Y=3087.123mil|Location2.Y=3094.373mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.937mil &lt; 6mil) Between Pad R4-1(185mil,923.465mil) on Top Layer And Track (211.575mil,831mil)(211.575mil,949.055mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.937mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3415.706mil|Location2.X=3422.956mil|Location1.Y=3055.627mil|Location2.Y=3062.877mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3415.706mil|Location2.X=3422.956mil|Location1.Y=3055.627mil|Location2.Y=3062.877mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.937mil &lt; 6mil) Between Pad R4-2(185mil,856.535mil) on Top Layer And Track (158.425mil,831mil)(158.425mil,949.055mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.937mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3455.076mil|Location2.X=3462.326mil|Location1.Y=3018.253mil|Location2.Y=3025.503mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3455.076mil|Location2.X=3462.326mil|Location1.Y=3018.253mil|Location2.Y=3025.503mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.882mil &lt; 6mil) Between Pad R4-2(185mil,856.535mil) on Top Layer And Track (158.425mil,831mil)(211.575mil,831mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.882mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3457.044mil|Location2.X=3464.294mil|Location1.Y=3020.194mil|Location2.Y=3027.444mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3457.044mil|Location2.X=3464.294mil|Location1.Y=3020.194mil|Location2.Y=3027.444mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.937mil &lt; 6mil) Between Pad R4-2(185mil,856.535mil) on Top Layer And Track (211.575mil,831mil)(211.575mil,949.055mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.937mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3415.706mil|Location2.X=3422.956mil|Location1.Y=3194.091mil|Location2.Y=3201.341mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3415.706mil|Location2.X=3422.956mil|Location1.Y=3194.091mil|Location2.Y=3201.341mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.937mil &lt; 6mil) Between Pad R5-1(185mil,995mil) on Top Layer And Track (158.425mil,969.409mil)(158.425mil,1087.465mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.937mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3455.076mil|Location2.X=3462.326mil|Location1.Y=3156.69mil|Location2.Y=3163.94mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3455.076mil|Location2.X=3462.326mil|Location1.Y=3156.69mil|Location2.Y=3163.94mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.937mil &lt; 6mil) Between Pad R5-1(185mil,995mil) on Top Layer And Track (158.425mil,969.409mil)(211.575mil,969.409mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.937mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3457.044mil|Location2.X=3464.294mil|Location1.Y=3158.659mil|Location2.Y=3165.909mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3457.044mil|Location2.X=3464.294mil|Location1.Y=3158.659mil|Location2.Y=3165.909mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.937mil &lt; 6mil) Between Pad R5-1(185mil,995mil) on Top Layer And Track (211.575mil,969.409mil)(211.575mil,1087.465mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.937mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3417.674mil|Location2.X=3424.924mil|Location1.Y=3262.962mil|Location2.Y=3270.212mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3417.674mil|Location2.X=3424.924mil|Location1.Y=3262.962mil|Location2.Y=3270.212mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.882mil &lt; 6mil) Between Pad R5-2(185mil,1061.929mil) on Top Layer And Track (158.425mil,1087.465mil)(211.575mil,1087.465mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.882mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3415.706mil|Location2.X=3422.956mil|Location1.Y=3261.021mil|Location2.Y=3268.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3415.706mil|Location2.X=3422.956mil|Location1.Y=3261.021mil|Location2.Y=3268.271mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.937mil &lt; 6mil) Between Pad R5-2(185mil,1061.929mil) on Top Layer And Track (158.425mil,969.409mil)(158.425mil,1087.465mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.937mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3457.044mil|Location2.X=3464.294mil|Location1.Y=3225.588mil|Location2.Y=3232.838mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3457.044mil|Location2.X=3464.294mil|Location1.Y=3225.588mil|Location2.Y=3232.838mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.937mil &lt; 6mil) Between Pad R5-2(185mil,1061.929mil) on Top Layer And Track (211.575mil,969.409mil)(211.575mil,1087.465mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.937mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3785.683mil|Location2.X=3792.933mil|Location1.Y=3082.635mil|Location2.Y=3089.885mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3785.683mil|Location2.X=3792.933mil|Location1.Y=3082.635mil|Location2.Y=3089.885mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.6mil &lt; 6mil) Between Pad U1-1(540.787mil,897.323mil) on Top Layer And Track (511.26mil,917.008mil)(527.008mil,901.26mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.6mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3789.108mil|Location2.X=3794.108mil|Location1.Y=3083.76mil|Location2.Y=3088.76mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3789.108mil|Location2.X=3794.108mil|Location1.Y=3083.76mil|Location2.Y=3088.76mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 6mil) Between Pad U1-1(540.787mil,897.323mil) on Top Layer And Track (527.008mil,901.26mil)(668.74mil,901.26mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3912.232mil|Location2.X=3919.482mil|Location1.Y=3165.38mil|Location2.Y=3172.63mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3912.232mil|Location2.X=3919.482mil|Location1.Y=3165.38mil|Location2.Y=3172.63mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.767mil &lt; 6mil) Between Pad U1-10(672.677mil,989.842mil) on Top Layer And Track (668.74mil,901.26mil)(668.74mil,1058.74mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [5.767mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3912.232mil|Location2.X=3919.482mil|Location1.Y=3185.065mil|Location2.Y=3192.315mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3912.232mil|Location2.X=3919.482mil|Location1.Y=3185.065mil|Location2.Y=3192.315mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.767mil &lt; 6mil) Between Pad U1-11(672.677mil,1009.528mil) on Top Layer And Track (668.74mil,901.26mil)(668.74mil,1058.74mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [5.767mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3912.232mil|Location2.X=3919.482mil|Location1.Y=3204.75mil|Location2.Y=3212mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3912.232mil|Location2.X=3919.482mil|Location1.Y=3204.75mil|Location2.Y=3212mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.767mil &lt; 6mil) Between Pad U1-12(672.677mil,1029.213mil) on Top Layer And Track (668.74mil,901.26mil)(668.74mil,1058.74mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [5.767mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3887.534mil|Location2.X=3892.534mil|Location1.Y=3241.24mil|Location2.Y=3246.24mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3887.534mil|Location2.X=3892.534mil|Location1.Y=3241.24mil|Location2.Y=3246.24mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 6mil) Between Pad U1-13(639.213mil,1062.677mil) on Top Layer And Track (511.26mil,1058.74mil)(668.74mil,1058.74mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3867.849mil|Location2.X=3872.849mil|Location1.Y=3241.24mil|Location2.Y=3246.24mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3867.849mil|Location2.X=3872.849mil|Location1.Y=3241.24mil|Location2.Y=3246.24mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 6mil) Between Pad U1-14(619.528mil,1062.677mil) on Top Layer And Track (511.26mil,1058.74mil)(668.74mil,1058.74mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3848.163mil|Location2.X=3853.163mil|Location1.Y=3241.24mil|Location2.Y=3246.24mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3848.163mil|Location2.X=3853.163mil|Location1.Y=3241.24mil|Location2.Y=3246.24mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 6mil) Between Pad U1-15(599.842mil,1062.677mil) on Top Layer And Track (511.26mil,1058.74mil)(668.74mil,1058.74mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3828.478mil|Location2.X=3833.478mil|Location1.Y=3241.24mil|Location2.Y=3246.24mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3828.478mil|Location2.X=3833.478mil|Location1.Y=3241.24mil|Location2.Y=3246.24mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 6mil) Between Pad U1-16(580.158mil,1062.677mil) on Top Layer And Track (511.26mil,1058.74mil)(668.74mil,1058.74mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3808.793mil|Location2.X=3813.793mil|Location1.Y=3241.24mil|Location2.Y=3246.24mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3808.793mil|Location2.X=3813.793mil|Location1.Y=3241.24mil|Location2.Y=3246.24mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 6mil) Between Pad U1-17(560.472mil,1062.677mil) on Top Layer And Track (511.26mil,1058.74mil)(668.74mil,1058.74mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3789.108mil|Location2.X=3794.108mil|Location1.Y=3241.24mil|Location2.Y=3246.24mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3789.108mil|Location2.X=3794.108mil|Location1.Y=3241.24mil|Location2.Y=3246.24mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 6mil) Between Pad U1-18(540.787mil,1062.677mil) on Top Layer And Track (511.26mil,1058.74mil)(668.74mil,1058.74mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3763.76mil|Location2.X=3768.76mil|Location1.Y=3205.803mil|Location2.Y=3210.803mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3763.76mil|Location2.X=3768.76mil|Location1.Y=3205.803mil|Location2.Y=3210.803mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 6mil) Between Pad U1-19(507.323mil,1029.213mil) on Top Layer And Track (511.26mil,917.008mil)(511.26mil,1058.74mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3808.793mil|Location2.X=3813.793mil|Location1.Y=3083.76mil|Location2.Y=3088.76mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3808.793mil|Location2.X=3813.793mil|Location1.Y=3083.76mil|Location2.Y=3088.76mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 6mil) Between Pad U1-2(560.472mil,897.323mil) on Top Layer And Track (527.008mil,901.26mil)(668.74mil,901.26mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3763.76mil|Location2.X=3768.76mil|Location1.Y=3186.117mil|Location2.Y=3191.117mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3763.76mil|Location2.X=3768.76mil|Location1.Y=3186.117mil|Location2.Y=3191.117mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 6mil) Between Pad U1-20(507.323mil,1009.528mil) on Top Layer And Track (511.26mil,917.008mil)(511.26mil,1058.74mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3763.76mil|Location2.X=3768.76mil|Location1.Y=3166.432mil|Location2.Y=3171.432mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3763.76mil|Location2.X=3768.76mil|Location1.Y=3166.432mil|Location2.Y=3171.432mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 6mil) Between Pad U1-21(507.323mil,989.842mil) on Top Layer And Track (511.26mil,917.008mil)(511.26mil,1058.74mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3763.76mil|Location2.X=3768.76mil|Location1.Y=3146.747mil|Location2.Y=3151.747mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3763.76mil|Location2.X=3768.76mil|Location1.Y=3146.747mil|Location2.Y=3151.747mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 6mil) Between Pad U1-22(507.323mil,970.158mil) on Top Layer And Track (511.26mil,917.008mil)(511.26mil,1058.74mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3763.76mil|Location2.X=3768.76mil|Location1.Y=3127.062mil|Location2.Y=3132.062mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3763.76mil|Location2.X=3768.76mil|Location1.Y=3127.062mil|Location2.Y=3132.062mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 6mil) Between Pad U1-23(507.323mil,950.472mil) on Top Layer And Track (511.26mil,917.008mil)(511.26mil,1058.74mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3763.76mil|Location2.X=3768.76mil|Location1.Y=3107.377mil|Location2.Y=3112.377mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3763.76mil|Location2.X=3768.76mil|Location1.Y=3107.377mil|Location2.Y=3112.377mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 6mil) Between Pad U1-24(507.323mil,930.787mil) on Top Layer And Track (511.26mil,917.008mil)(511.26mil,1058.74mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3762.635mil|Location2.X=3769.885mil|Location1.Y=3104.818mil|Location2.Y=3112.068mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3762.635mil|Location2.X=3769.885mil|Location1.Y=3104.818mil|Location2.Y=3112.068mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (2.869mil &lt; 6mil) Between Pad U1-24(507.323mil,930.787mil) on Top Layer And Track (511.26mil,917.008mil)(527.008mil,901.26mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [2.869mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3828.478mil|Location2.X=3833.478mil|Location1.Y=3083.76mil|Location2.Y=3088.76mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3828.478mil|Location2.X=3833.478mil|Location1.Y=3083.76mil|Location2.Y=3088.76mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 6mil) Between Pad U1-3(580.158mil,897.323mil) on Top Layer And Track (527.008mil,901.26mil)(668.74mil,901.26mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3848.163mil|Location2.X=3853.163mil|Location1.Y=3083.76mil|Location2.Y=3088.76mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3848.163mil|Location2.X=3853.163mil|Location1.Y=3083.76mil|Location2.Y=3088.76mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 6mil) Between Pad U1-4(599.842mil,897.323mil) on Top Layer And Track (527.008mil,901.26mil)(668.74mil,901.26mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3867.849mil|Location2.X=3872.849mil|Location1.Y=3083.76mil|Location2.Y=3088.76mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3867.849mil|Location2.X=3872.849mil|Location1.Y=3083.76mil|Location2.Y=3088.76mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 6mil) Between Pad U1-5(619.528mil,897.323mil) on Top Layer And Track (527.008mil,901.26mil)(668.74mil,901.26mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3887.534mil|Location2.X=3892.534mil|Location1.Y=3083.76mil|Location2.Y=3088.76mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3887.534mil|Location2.X=3892.534mil|Location1.Y=3083.76mil|Location2.Y=3088.76mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 6mil) Between Pad U1-6(639.213mil,897.323mil) on Top Layer And Track (527.008mil,901.26mil)(668.74mil,901.26mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3912.232mil|Location2.X=3919.482mil|Location1.Y=3106.325mil|Location2.Y=3113.575mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3912.232mil|Location2.X=3919.482mil|Location1.Y=3106.325mil|Location2.Y=3113.575mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.767mil &lt; 6mil) Between Pad U1-7(672.677mil,930.787mil) on Top Layer And Track (668.74mil,901.26mil)(668.74mil,1058.74mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [5.767mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3912.232mil|Location2.X=3919.482mil|Location1.Y=3126.01mil|Location2.Y=3133.26mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3912.232mil|Location2.X=3919.482mil|Location1.Y=3126.01mil|Location2.Y=3133.26mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.767mil &lt; 6mil) Between Pad U1-8(672.677mil,950.472mil) on Top Layer And Track (668.74mil,901.26mil)(668.74mil,1058.74mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [5.767mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3912.232mil|Location2.X=3919.482mil|Location1.Y=3145.695mil|Location2.Y=3152.945mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3912.232mil|Location2.X=3919.482mil|Location1.Y=3145.695mil|Location2.Y=3152.945mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.767mil &lt; 6mil) Between Pad U1-9(672.677mil,970.158mil) on Top Layer And Track (668.74mil,901.26mil)(668.74mil,1058.74mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [5.767mil]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDPDBNVKGRMXOPONBZ1ENGU3HDHEKTPTYUDUEGTYEXSB45KTKQYC1F"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk to Silk (Clearance=10mil) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3749.61mil|Location2.X=3760.86mil|Location1.Y=3066.885mil|Location2.Y=3078.135mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3749.61mil|Location2.X=3760.86mil|Location1.Y=3066.885mil|Location2.Y=3078.135mil|Absolute=True">Silk To Silk Clearance Constraint: (7.316mil &lt; 10mil) Between Arc (507mil,897mil) on Top Overlay And Text "C2" (459.173mil,857.504mil) on Top Overlay Silk Text to Silk Clearance [7.316mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3707.669mil|Location2.X=3718.919mil|Location1.Y=2390.392mil|Location2.Y=2401.642mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3707.669mil|Location2.X=3718.919mil|Location1.Y=2390.392mil|Location2.Y=2401.642mil|Absolute=True">Silk To Silk Clearance Constraint: (8.576mil &lt; 10mil) Between Area Fill (335.945mil,211.663mil) (454.056mil,219.537mil) on Top Overlay And Text "R2" (494.995mil,165.008mil) on Top Overlay Silk Text to Silk Clearance [8.575mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3707.66mil|Location2.X=3718.91mil|Location1.Y=2344.383mil|Location2.Y=2355.633mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3707.66mil|Location2.X=3718.91mil|Location1.Y=2344.383mil|Location2.Y=2355.633mil|Absolute=True">Silk To Silk Clearance Constraint: (8.44mil &lt; 10mil) Between Area Fill (335.955mil,160.472mil) (454.065mil,168.346mil) on Top Overlay And Text "R2" (494.995mil,165.008mil) on Top Overlay Silk Text to Silk Clearance [8.44mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3707.655mil|Location2.X=3718.905mil|Location1.Y=2344.383mil|Location2.Y=2355.633mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3707.655mil|Location2.X=3718.905mil|Location1.Y=2344.383mil|Location2.Y=2355.633mil|Absolute=True">Silk To Silk Clearance Constraint: (8.45mil &lt; 10mil) Between Area Fill (420.59mil,186.05mil) (479.646mil,193.924mil) on Top Overlay And Text "R2" (494.995mil,165.008mil) on Top Overlay Silk Text to Silk Clearance [8.45mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3944.377mil|Location2.X=3955.627mil|Location1.Y=2965.654mil|Location2.Y=2976.904mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3944.377mil|Location2.X=3955.627mil|Location1.Y=2965.654mil|Location2.Y=2976.904mil|Absolute=True">Silk To Silk Clearance Constraint: (7.568mil &lt; 10mil) Between Text "C1" (680.006mil,750.005mil) on Top Overlay And Track (677.087mil,794mil)(712.465mil,794mil) on Top Overlay Silk Text to Silk Clearance [7.568mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3963.233mil|Location2.X=3974.483mil|Location1.Y=2965.666mil|Location2.Y=2976.916mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3963.233mil|Location2.X=3974.483mil|Location1.Y=2965.666mil|Location2.Y=2976.916mil|Absolute=True">Silk To Silk Clearance Constraint: (7.795mil &lt; 10mil) Between Text "C1" (680.006mil,750.005mil) on Top Overlay And Track (712.465mil,794mil)(712.465mil,846mil) on Top Overlay Silk Text to Silk Clearance [7.795mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3711.688mil|Location2.X=3722.938mil|Location1.Y=3031.831mil|Location2.Y=3043.081mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3711.688mil|Location2.X=3722.938mil|Location1.Y=3031.831mil|Location2.Y=3043.081mil|Absolute=True">Silk To Silk Clearance Constraint: (5.302mil &lt; 10mil) Between Text "C2" (459.173mil,857.504mil) on Top Overlay And Track (461mil,794mil)(461mil,846mil) on Top Overlay Silk Text to Silk Clearance [5.302mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3712.714mil|Location2.X=3723.964mil|Location1.Y=3031.845mil|Location2.Y=3043.095mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3712.714mil|Location2.X=3723.964mil|Location1.Y=3031.845mil|Location2.Y=3043.095mil|Absolute=True">Silk To Silk Clearance Constraint: (5.067mil &lt; 10mil) Between Text "C2" (459.173mil,857.504mil) on Top Overlay And Track (461mil,846mil)(496.378mil,846mil) on Top Overlay Silk Text to Silk Clearance [5.067mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3616.906mil|Location2.X=3628.156mil|Location1.Y=2826.217mil|Location2.Y=2837.467mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3616.906mil|Location2.X=3628.156mil|Location1.Y=2826.217mil|Location2.Y=2837.467mil|Absolute=True">Silk To Silk Clearance Constraint: (9.56mil &lt; 10mil) Between Text "C3" (365.008mil,610.005mil) on Top Overlay And Track (364.567mil,655.039mil)(364.567mil,696.378mil) on Top Overlay Silk Text to Silk Clearance [9.56mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3629.378mil|Location2.X=3640.628mil|Location1.Y=2826.174mil|Location2.Y=2837.424mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3629.378mil|Location2.X=3640.628mil|Location1.Y=2826.174mil|Location2.Y=2837.424mil|Absolute=True">Silk To Silk Clearance Constraint: (8.607mil &lt; 10mil) Between Text "C3" (365.008mil,610.005mil) on Top Overlay And Track (364.567mil,655.039mil)(435.433mil,655.039mil) on Top Overlay Silk Text to Silk Clearance [8.607mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3834.508mil|Location2.X=3845.758mil|Location1.Y=2911.722mil|Location2.Y=2922.972mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3834.508mil|Location2.X=3845.758mil|Location1.Y=2911.722mil|Location2.Y=2922.972mil|Absolute=True">Silk To Silk Clearance Constraint: (6.1mil &lt; 10mil) Between Text "C4" (619.995mil,730.008mil) on Top Overlay And Track (543.622mil,729mil)(579mil,729mil) on Top Overlay Silk Text to Silk Clearance [6.1mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3834.508mil|Location2.X=3845.758mil|Location1.Y=2957.028mil|Location2.Y=2968.278mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3834.508mil|Location2.X=3845.758mil|Location1.Y=2957.028mil|Location2.Y=2968.278mil|Absolute=True">Silk To Silk Clearance Constraint: (6.1mil &lt; 10mil) Between Text "C4" (619.995mil,730.008mil) on Top Overlay And Track (543.622mil,781mil)(579mil,781mil) on Top Overlay Silk Text to Silk Clearance [6.1mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3834.596mil|Location2.X=3845.846mil|Location1.Y=2924.378mil|Location2.Y=2935.628mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3834.596mil|Location2.X=3845.846mil|Location1.Y=2924.378mil|Location2.Y=2935.628mil|Absolute=True">Silk To Silk Clearance Constraint: (4.568mil &lt; 10mil) Between Text "C4" (619.995mil,730.008mil) on Top Overlay And Track (579mil,729mil)(579mil,781mil) on Top Overlay Silk Text to Silk Clearance [4.568mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3854.375mil|Location2.X=3865.625mil|Location1.Y=2965.653mil|Location2.Y=2976.903mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3854.375mil|Location2.X=3865.625mil|Location1.Y=2965.653mil|Location2.Y=2976.903mil|Absolute=True">Silk To Silk Clearance Constraint: (7.571mil &lt; 10mil) Between Text "C4" (619.995mil,730.008mil) on Top Overlay And Track (594.465mil,794mil)(629.842mil,794mil) on Top Overlay Silk Text to Silk Clearance [7.571mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3993.944mil|Location2.X=4005.194mil|Location1.Y=3259.593mil|Location2.Y=3270.843mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3993.944mil|Location2.X=4005.194mil|Location1.Y=3259.593mil|Location2.Y=3270.843mil|Absolute=True">Silk To Silk Clearance Constraint: (4.614mil &lt; 10mil) Between Text "C5" (740.008mil,1085.005mil) on Top Overlay And Track (744mil,1038.622mil)(744mil,1074mil) on Top Overlay Silk Text to Silk Clearance [4.614mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3994.381mil|Location2.X=4005.631mil|Location1.Y=3259.596mil|Location2.Y=3270.846mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3994.381mil|Location2.X=4005.631mil|Location1.Y=3259.596mil|Location2.Y=3270.846mil|Absolute=True">Silk To Silk Clearance Constraint: (4.568mil &lt; 10mil) Between Text "C5" (740.008mil,1085.005mil) on Top Overlay And Track (744mil,1074mil)(796mil,1074mil) on Top Overlay Silk Text to Silk Clearance [4.568mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4039.364mil|Location2.X=4050.614mil|Location1.Y=3259.386mil|Location2.Y=3270.636mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4039.364mil|Location2.X=4050.614mil|Location1.Y=3259.386mil|Location2.Y=3270.636mil|Absolute=True">Silk To Silk Clearance Constraint: (9.127mil &lt; 10mil) Between Text "C5" (740.008mil,1085.005mil) on Top Overlay And Track (796mil,1038.622mil)(796mil,1074mil) on Top Overlay Silk Text to Silk Clearance [9.127mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4053.085mil|Location2.X=4064.335mil|Location1.Y=3003.271mil|Location2.Y=3014.521mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4053.085mil|Location2.X=4064.335mil|Location1.Y=3003.271mil|Location2.Y=3014.521mil|Absolute=True">Silk To Silk Clearance Constraint: (7.784mil &lt; 10mil) Between Text "C6" (839.995mil,820.008mil) on Top Overlay And Track (744mil,822.535mil)(796mil,822.535mil) on Top Overlay Silk Text to Silk Clearance [7.784mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4053.096mil|Location2.X=4064.346mil|Location1.Y=3014.378mil|Location2.Y=3025.628mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4053.096mil|Location2.X=4064.346mil|Location1.Y=3014.378mil|Location2.Y=3025.628mil|Absolute=True">Silk To Silk Clearance Constraint: (7.568mil &lt; 10mil) Between Text "C6" (839.995mil,820.008mil) on Top Overlay And Track (796mil,822.535mil)(796mil,857.913mil) on Top Overlay Silk Text to Silk Clearance [7.568mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3372.729mil|Location2.X=3383.979mil|Location1.Y=3021.775mil|Location2.Y=3033.025mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3372.729mil|Location2.X=3383.979mil|Location1.Y=3021.775mil|Location2.Y=3033.025mil|Absolute=True">Silk To Silk Clearance Constraint: (8.833mil &lt; 10mil) Between Text "CTRL" (305mil,835mil) on Bottom Overlay And Track (115mil,15mil)(115mil,1115mil) on Bottom Overlay Silk Text to Silk Clearance [8.833mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3370.231mil|Location2.X=3381.481mil|Location1.Y=3271.54mil|Location2.Y=3282.79mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3370.231mil|Location2.X=3381.481mil|Location1.Y=3271.54mil|Location2.Y=3282.79mil|Absolute=True">Silk To Silk Clearance Constraint: (3.838mil &lt; 10mil) Between Text "PWM" (305mil,1035mil) on Bottom Overlay And Track (115mil,15mil)(115mil,1115mil) on Bottom Overlay Silk Text to Silk Clearance [3.838mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4134.383mil|Location2.X=4145.633mil|Location1.Y=3223.383mil|Location2.Y=3234.633mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4134.383mil|Location2.X=4145.633mil|Location1.Y=3223.383mil|Location2.Y=3234.633mil|Absolute=True">Silk To Silk Clearance Constraint: (6.993mil &lt; 10mil) Between Text "R3" (885.008mil,1050.005mil) on Top Overlay And Track (810.945mil,1036.575mil)(929mil,1036.575mil) on Top Overlay Silk Text to Silk Clearance [6.993mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4178.375mil|Location2.X=4189.625mil|Location1.Y=3223.383mil|Location2.Y=3234.633mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4178.375mil|Location2.X=4189.625mil|Location1.Y=3223.383mil|Location2.Y=3234.633mil|Absolute=True">Silk To Silk Clearance Constraint: (6.993mil &lt; 10mil) Between Text "R3" (885.008mil,1050.005mil) on Top Overlay And Track (929mil,983.425mil)(929mil,1036.575mil) on Top Overlay Silk Text to Silk Clearance [6.993mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3408.662mil|Location2.X=3419.912mil|Location1.Y=3001.658mil|Location2.Y=3012.908mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3408.662mil|Location2.X=3419.912mil|Location1.Y=3001.658mil|Location2.Y=3012.908mil|Absolute=True">Silk To Silk Clearance Constraint: (9.646mil &lt; 10mil) Between Text "R5" (160.008mil,785.005mil) on Top Overlay And Track (158.425mil,831mil)(158.425mil,949.055mil) on Top Overlay Silk Text to Silk Clearance [9.646mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3409.383mil|Location2.X=3420.633mil|Location1.Y=3001.654mil|Location2.Y=3012.904mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3409.383mil|Location2.X=3420.633mil|Location1.Y=3001.654mil|Location2.Y=3012.904mil|Absolute=True">Silk To Silk Clearance Constraint: (9.568mil &lt; 10mil) Between Text "R5" (160.008mil,785.005mil) on Top Overlay And Track (158.425mil,831mil)(211.575mil,831mil) on Top Overlay Silk Text to Silk Clearance [9.568mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3460.088mil|Location2.X=3471.338mil|Location1.Y=3001.658mil|Location2.Y=3012.908mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3460.088mil|Location2.X=3471.338mil|Location1.Y=3001.658mil|Location2.Y=3012.908mil|Absolute=True">Silk To Silk Clearance Constraint: (9.646mil &lt; 10mil) Between Text "R5" (160.008mil,785.005mil) on Top Overlay And Track (211.575mil,831mil)(211.575mil,949.055mil) on Top Overlay Silk Text to Silk Clearance [9.646mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3679.749mil|Location2.X=3690.999mil|Location1.Y=3186.954mil|Location2.Y=3198.204mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3679.749mil|Location2.X=3690.999mil|Location1.Y=3186.954mil|Location2.Y=3198.204mil|Absolute=True">Silk To Silk Clearance Constraint: (5.608mil &lt; 10mil) Between Text "U2" (435.005mil,1009.992mil) on Top Overlay And Track (235.512mil,1010.866mil)(424.488mil,1010.866mil) on Top Overlay Silk Text to Silk Clearance [5.608mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E6%99%BA%E8%83%BD%E8%BD%A6\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3679.84mil|Location2.X=3691.09mil|Location1.Y=3184.368mil|Location2.Y=3195.618mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\智能车\DRV8701_V2\DRV8701_V2.1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3679.84mil|Location2.X=3691.09mil|Location1.Y=3184.368mil|Location2.Y=3195.618mil|Absolute=True">Silk To Silk Clearance Constraint: (4.08mil &lt; 10mil) Between Text "U2" (435.005mil,1009.992mil) on Top Overlay And Track (424.488mil,869.134mil)(424.488mil,1010.866mil) on Top Overlay Silk Text to Silk Clearance [4.08mil]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>

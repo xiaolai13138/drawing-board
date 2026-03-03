@@ -1,0 +1,22 @@
+----------------------------------------------------------------------------------------------------------------------------------
+NCDrill File Report For: RT1064_V2.PcbDoc   2023/5/15  12:26:21
+----------------------------------------------------------------------------------------------------------------------------------
+
+Layer Pair : Top Layer to Bottom Layer
+ASCII RoundHoles File : RT1064_V2-RoundHoles.TXT
+ASCII SlotHoles File : RT1064_V2-SlotHoles.TXT
+
+Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
+----------------------------------------------------------------------------------------------------------------------------------
+T1      12mil (0.305mm)                                           Round             98        PTH        0.00inch (0.00mm)
+T2      13mil (0.33mm)                                            Round             28        PTH        0.00inch (0.00mm)
+T3      32mil (0.8mm)                                             Round             3         PTH        0.00inch (0.00mm)
+T4      35mil (0.9mm)                                             Round             269       PTH        0.00inch (0.00mm)
+T5      47mil (1.2mm)                                             Slot              6         PTH        0.00inch (0.00mm)
+T6      102mil (2.6mm)                                            Round             2         PTH        0.00inch (0.00mm)
+T7      106mil (2.7mm)                                            Round             8         PTH        0.00inch (0.00mm)
+T8      118mil (3mm)                                              Round             4         NPTH       0.00inch (0.00mm)
+----------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              418
+
+Total Processing Time (hh:mm:ss) : 00:00:00

@@ -1,0 +1,23 @@
+Removed Pin From Net: NetName=VCC_5V Pin=C17-2
+Removed Pin From Net: NetName=NetC19_1 Pin=C19-1
+Removed Pin From Net: NetName=NetC19_1 Pin=C20-2
+Removed Pin From Net: NetName=NetC19_1 Pin=C21-2
+Removed Pin From Net: NetName=VCCBAT Pin=D2-A
+Removed Pin From Net: NetName=NetC19_1 Pin=D2-K
+Removed Pin From Net: NetName=VCC_5V Pin=L2-2
+Removed Pin From Net: NetName=NetC19_1 Pin=U5-2
+Removed Pin From Net: NetName=NetC19_1 Pin=U5-3
+Added Pin To Net: NetName=NetC19_1 Pin=C17-2
+Added Pin To Net: NetName=VCCBAT Pin=C19-1
+Added Pin To Net: NetName=VCCBAT Pin=C20-2
+Added Pin To Net: NetName=VCCBAT Pin=C21-2
+Added Pin To Net: NetName=NetC19_1 Pin=D2-A
+Added Pin To Net: NetName=VCC_5V Pin=D2-K
+Added Pin To Net: NetName=NetC19_1 Pin=L2-2
+Added Pin To Net: NetName=VCCBAT Pin=U5-2
+Added Pin To Net: NetName=VCCBAT Pin=U5-3
+Change Net Name : Old Net Name=NetC19_1 New Net Name=NetC17_2
+Added Room: Name=CoreBoard
+Added Room: Name=Device
+Added Room: Name=Interaction
+Added Room: Name=Power

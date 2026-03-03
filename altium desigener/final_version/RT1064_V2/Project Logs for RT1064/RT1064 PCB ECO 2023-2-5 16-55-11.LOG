@@ -1,0 +1,23 @@
+Change Component Footprint: Designator=R2 Old Footprint=0805R New Footprint=RESC1608[0603]S-L
+Change Component Footprint: Designator=C5 Old Footprint=CAPS6.3 New Footprint=CE E(8*10.2)
+Change Component Footprint: Designator=C9 Old Footprint=CAPS6.3 New Footprint=CE E(8*10.2)
+Change Component Footprint: Designator=C18 Old Footprint=CAPS6.3 New Footprint=CE E(8*10.2)
+Change Component Footprint: Designator=C19 Old Footprint=CAPS6.3 New Footprint=CE E(8*10.2)
+Change Component Footprint: Designator=R3 Old Footprint=RESC1005[0402]S-L New Footprint=RESC1608[0603]S-L
+Change Component Footprint: Designator=R4 Old Footprint=RESC1005[0402]S-L New Footprint=RESC1608[0603]S-L
+Change Component Footprint: Designator=R5 Old Footprint=RESC1005[0402]S-L New Footprint=RESC1608[0603]S-L
+Change Component Footprint: Designator=R7 Old Footprint=RESC1005[0402]S-L New Footprint=RESC1608[0603]S-L
+Change Component Footprint: Designator=R8 Old Footprint=RESC1005[0402]S-L New Footprint=RESC1608[0603]S-L
+Change Component Footprint: Designator=R9 Old Footprint=RESC1005[0402]S-L New Footprint=RESC1608[0603]S-L
+Change Component Footprint: Designator=R10 Old Footprint=RESC1005[0402]S-L New Footprint=RESC1608[0603]S-L
+Change Component Footprint: Designator=R11 Old Footprint=RESC1005[0402]S-L New Footprint=RESC1608[0603]S-L
+Change Component Footprint: Designator=R12 Old Footprint=RESC1005[0402]S-L New Footprint=RESC1608[0603]S-L
+Change Component Footprint: Designator=R13 Old Footprint=RESC1005[0402]S-L New Footprint=RESC1608[0603]S-L
+Change Component Footprint: Designator=R14 Old Footprint=RESC1005[0402]S-L New Footprint=RESC1608[0603]S-L
+Change Component Footprint: Designator=R15 Old Footprint=RESC1005[0402]S-L New Footprint=RESC1608[0603]S-L
+Change Component Footprint: Designator=R17 Old Footprint=RESC1005[0402]S-L New Footprint=RESC1608[0603]S-L
+Change Component Footprint: Designator=R37 Old Footprint=RESC1005[0402]S-L New Footprint=RESC1608[0603]S-L
+Change Component Footprint: Designator=R38 Old Footprint=RESC1005[0402]S-L New Footprint=RESC1608[0603]S-L
+Change Component Footprint: Designator=R39 Old Footprint=RESC1005[0402]S-L New Footprint=RESC1608[0603]S-L
+Change Component Footprint: Designator=R40 Old Footprint=RESC1005[0402]S-L New Footprint=RESC1608[0603]S-L
+Change Component Footprint: Designator=R42 Old Footprint=RESC1005[0402]S-L New Footprint=RESC1608[0603]S-L

@@ -1,0 +1,14 @@
+Removed Pin From Net: NetName=GND Pin=J1-11
+Removed Pin From Net: NetName=GND Pin=J1-12
+Removed Pin From Net: NetName=GND Pin=J2-3
+Removed Pin From Net: NetName=M+ Pin=J2-6
+Removed Pin From Net: NetName=M- Pin=J2-9
+Removed Pin From Net: NetName=GND Pin=J2-11
+Removed Pin From Net: NetName=GND Pin=J2-12
+Change Component Footprint: Designator=J1 Old Footprint=Pin HDR1X12/2.54mm-S New Footprint=Pin HDR1X10/2.54mm-S
+Change Component Footprint: Designator=J2 Old Footprint=Pin HDR1X12/2.54mm-S New Footprint=Pin HDR1X10/2.54mm-S
+Change Component Comment : Designator=J1 Old Comment=Pin HDR1X12 New Comment=Pin HDR1X10
+Change Component Comment : Designator=J2 Old Comment=Pin HDR1X12 New Comment=Pin HDR1X10
+Added Pin To Net: NetName=M+ Pin=J2-3
+Added Pin To Net: NetName=M- Pin=J2-6
+Added Pin To Net: NetName=GND Pin=J2-9

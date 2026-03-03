@@ -1,0 +1,5 @@
+Removed Pin From Net: NetName=GND Pin=J9-5
+Removed Member From Class: ClassName=Power Member=R50
+Added Pin To Net: NetName=PGND Pin=J9-5
+Added Member To Class: ClassName=Power Member=Component R48 0R ¡À1%
+Added Member To Class: ClassName=Interaction Member=Component R49 100R ¡À1%

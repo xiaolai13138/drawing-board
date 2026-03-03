@@ -1,0 +1,8 @@
+Change Component Designator: OldDesignator=S2 NewDesignator=S3
+Change Component Designator: OldDesignator=S2 NewDesignator=S4
+Change Component Designator: OldDesignator=S3 NewDesignator=S5
+Change Component Designator: OldDesignator=S4 NewDesignator=S6
+Change Component Designator: OldDesignator=S5 NewDesignator=S7
+Change Component Designator: OldDesignator=S6 NewDesignator=S2
+Added Member To Class: ClassName=Interaction Member=Component S7 Button
+Added Room: Name=Power

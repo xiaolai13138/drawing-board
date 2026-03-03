@@ -1,0 +1,8 @@
+Added Component: Designator=R47(RESC1608[0603]S-L)
+Add component (AddParameter): Name = "Published"; Value = "8-Jun-2000"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Revision"; Value = "July-2002: Re-released for DXP Platform."; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Tolerance"; Value = "¡À1%"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "10K"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=D17 Pin=R47-1
+Added Pin To Net: NetName=3V3 Pin=R47-2
+Added Member To Class: ClassName=Device Member=Component R47 10K ¡À1%
